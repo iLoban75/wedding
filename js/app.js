@@ -16,24 +16,15 @@
     return '<li><div class="what"><svg><use href="#' + p.icon + '"/></svg><span>' + p.title + '</span></div><time>' + p.time + '</time></li>';
   }).join("");
 
-  /* ---------- календарь ---------- */
+  /* ---------- дата ---------- */
   (function () {
-    var d = C.date.split("-").map(Number), y = d[0], m = d[1] - 1, day = d[2];
-    var months = ["ЯНВАРЬ","ФЕВРАЛЬ","МАРТ","АПРЕЛЬ","МАЙ","ИЮНЬ","ИЮЛЬ","АВГУСТ","СЕНТЯБРЬ","ОКТЯБРЬ","НОЯБРЬ","ДЕКАБРЬ"];
+    var d = C.date.split("-").map(Number);
     var gen = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
-    var wdFull = ["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"];
-    $("ribbonDate").textContent = pad(day) + "." + pad(m + 1) + "." + y;
-    $("calMonth").textContent = months[m] + " " + y;
-    var first = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate();
-    var h = ["ПН","ВТ","СР","ЧТ","ПТ","СБ","ВС"].map(function (w) { return '<span class="wd">' + w + '</span>'; }).join("");
-    for (var i = 0; i < first; i++) h += "<span></span>";
-    for (var k = 1; k <= n; k++) {
-      h += k === day
-        ? '<span class="mark"><svg viewBox="0 0 24 24"><use href="#heart"/></svg>' + k + "</span>"
-        : "<span>" + k + "</span>";
-    }
-    $("calGrid").innerHTML = h;
-    document.querySelector(".cal-caption").textContent = wdFull[new Date(y, m, day).getDay()] + ", " + day + " " + gen[m] + " " + y;
+    var wd = ["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"];
+    $("dD").textContent = d[2];
+    $("dM").textContent = gen[d[1] - 1];
+    $("dY").textContent = d[0];
+    $("dW").textContent = wd[new Date(d[0], d[1] - 1, d[2]).getDay()];
   })();
 
   /* ---------- обратный отсчёт ---------- */
@@ -73,7 +64,7 @@
   function applyGuest(g) {
     if (!g) return false;
     guest = g;
-    if (g.greeting) $("greeting").textContent = g.greeting.toUpperCase();
+    if (g.greeting) $("greeting").textContent = g.greeting;
     if (g.name) $("fName").value = g.name;
     return true;
   }

@@ -7,7 +7,9 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Приглашение на свадьбу</title>
 <link rel="preload" href="fonts/great-vibes-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<script src="config.js?v=9"></script>
+<script>(function(){var q=new URLSearchParams(location.search).get("font");var m=q||(window.WEDDING&&WEDDING.fontStyle)||"hand";document.documentElement.className="font-"+(m==="classic"?"classic":"hand");})();</script>
+<link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body class="locked">
 
@@ -75,11 +77,12 @@
 
 <!-- ============ ОСНОВНАЯ СТРАНИЦА ============ -->
 <main class="page" id="page">
+  <div class="lace"></div>
 
   <!-- Обложка -->
   <section class="sec hero">
     <p class="eyebrow reveal">приглашение на свадьбу</p>
-    <h2 class="names reveal d1"><span id="nameA">Максим</span><i>&amp;</i><span id="nameB">Аня</span></h2>
+    <h2 class="names reveal d1"><span id="nameA">Максим</span><i>&amp;</i><span id="nameB">Анна</span></h2>
 
     <figure class="polaroid tilt reveal d2">
       <img src="assets/couple.jpg" alt="Фото пары" width="683" height="897">
@@ -88,31 +91,22 @@
 
     <p class="scroll-hint reveal d3">листайте вниз<span></span></p>
   </section>
-  <div class="lace lace-down"></div>
+  <div class="lace"></div>
 
   <!-- Слайд 1: приглашение -->
   <section class="sec welcome">
     <div class="card cream reveal">
       <svg class="seal-top"><use href="#seal"/></svg>
-      <h3 id="greeting">ДОРОГИЕ РОДНЫЕ И ДРУЗЬЯ!</h3>
+      <h3 id="greeting">Дорогие родные и друзья!</h3>
       <p>Один день в этом году станет для нас особенно важным, и мы хотим разделить его с теми, кто дорог нашим сердцам&nbsp;— с&nbsp;вами!</p>
-      <div class="ribbon"><span id="ribbonDate">10.07.2027</span></div>
+      <div class="datebox" aria-label="Дата свадьбы">
+        <span class="dw" id="dW">суббота</span>
+        <div class="drow"><span class="dm" id="dM">июля</span><span class="dd" id="dD">10</span><span class="dy" id="dY">2027</span></div>
+      </div>
       <p class="after">Приглашаем стать частью нашей истории!</p>
     </div>
   </section>
-  <div class="lace lace-up"></div>
-
-  <!-- Слайд 2: календарь -->
-  <section class="sec calendar">
-    <h3 class="script reveal">Дата</h3>
-    <div class="card cream cal-card reveal d1">
-      <svg class="curve" viewBox="0 0 60 400" preserveAspectRatio="none" aria-hidden="true"><path d="M2 0C46 90 58 160 56 200S40 310 2 400" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-      <p class="cal-month" id="calMonth">ИЮЛЬ 2027</p>
-      <div class="cal-grid" id="calGrid"></div>
-    </div>
-    <p class="cal-caption reveal d2">суббота, 10 июля 2027</p>
-  </section>
-  <div class="lace lace-down"></div>
+  <div class="lace"></div>
 
   <!-- Слайд 3: место -->
   <section class="sec venue">
@@ -130,7 +124,7 @@
     <div class="frame reveal">
       <div class="frame-lace top"></div>
       <div class="frame-in">
-        <h3>ПРОГРАММА ДНЯ</h3>
+        <h3>Программа дня</h3>
         <ol class="tl" id="timeline"></ol>
       </div>
       <div class="frame-lace bottom"></div>
@@ -155,17 +149,15 @@
       <li><img src="assets/silk-white.webp" alt="" width="120" height="120"><span>белый</span></li>
     </ul>
   </section>
-  <div class="lace lace-up"></div>
+  <div class="lace"></div>
 
   <!-- Слайд 6: детали -->
   <section class="sec details">
     <h3 class="script reveal">Details</h3>
-    <div class="card cream plain candle reveal d1">
-      <img src="assets/candelabra.jpg" alt="" width="350" height="550" loading="lazy">
-      <p>Мы хотим, чтобы каждый гость мог полностью погрузиться в атмосферу праздника, поэтому будем рады, если этот вечер вы проведёте вместе с нами, а заботу о малышах ненадолго доверите родным!</p>
-    </div>
+    <img class="candle-img reveal d1" src="assets/candelabra.png" alt="" width="304" height="530" loading="lazy">
+    <p class="wish-text reveal d2">Мы хотим, чтобы каждый гость мог полностью погрузиться в атмосферу праздника, поэтому будем рады, если этот вечер вы проведёте вместе с нами, а заботу о малышах ненадолго доверите родным!</p>
   </section>
-  <div class="lace lace-down"></div>
+  <div class="lace"></div>
 
   <!-- Слайд 7: пожелания -->
   <section class="sec wishes">
@@ -173,7 +165,7 @@
     <p class="wish-text reveal d1">Будем признательны, если вместо цветов вы отдадите предпочтение подарочному сертификату в любой магазин. Нам будет приятно сохранить частичку вашего внимания в виде чего-то памятного.</p>
     <svg class="wish-heart reveal d2" viewBox="0 0 24 24"><use href="#heart"/></svg>
   </section>
-  <div class="lace lace-up"></div>
+  <div class="lace"></div>
 
   <!-- Анкета -->
   <section class="sec rsvp">
@@ -189,10 +181,10 @@
         <label class="opt"><input type="radio" name="attend" value="К сожалению, нет"><i></i>К сожалению, нет</label>
       </fieldset>
       <p class="form-msg" id="formMsg" role="status"></p>
-      <button class="btn solid" type="submit">ОТПРАВИТЬ</button>
+      <button class="btn solid" type="submit">Отправить</button>
     </form>
   </section>
-  <div class="lace lace-down"></div>
+  <div class="lace"></div>
 
   <!-- Финал -->
   <section class="sec finale">
@@ -204,9 +196,9 @@
       <div><b id="cS">00</b><small>секунды</small></div>
     </div>
   </section>
+  <div class="lace"></div>
 </main>
 
-<script src="config.js"></script>
-<script src="js/app.js"></script>
+<script src="js/app.js?v=9"></script>
 </body>
 </html>

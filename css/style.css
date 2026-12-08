@@ -71,10 +71,7 @@ img{display:block;max-width:100%}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{animation:none!important}}
 
 /* кружево-разделитель */
-.lace{aspect-ratio:920/151;width:100%;background:url(../assets/lace-top.png) center/100% 100% no-repeat;margin:-1px 0;position:relative;z-index:2;opacity:.96}
-.lace-up{background-image:url(../assets/lace-top.png);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
-.lace-down{background-image:url(../assets/lace-bottom.png);-webkit-mask-image:linear-gradient(0deg,#000 62%,transparent);mask-image:linear-gradient(0deg,#000 62%,transparent)}
-.lace-up,.lace-down{margin-top:-4px}
+.lace{width:100%;aspect-ratio:920/286;background:url(../assets/lace-top.png) top/100% 51% no-repeat,url(../assets/lace-bottom.png) bottom/100% 51% no-repeat;margin:-1px 0;position:relative;z-index:2}
 
 .eyebrow{font-family:var(--caps);letter-spacing:.32em;text-transform:uppercase;font-size:12.5px;color:var(--champ)}
 .script{font-family:var(--script);font-weight:400;font-size:clamp(52px,15vw,72px);line-height:1.05;color:var(--cream);margin-bottom:22px}
@@ -183,12 +180,6 @@ img{display:block;max-width:100%}
 /* ---- ленточка с датой ---- */
 .welcome{padding-top:clamp(70px,16vw,100px)}
 .card .after{font-family:var(--script);font-size:clamp(34px,9.6vw,42px);line-height:1.1;color:var(--brown)}
-.ribbon{position:relative;margin:26px -44px 24px;padding:15px 0;background:
-  linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 40%,rgba(0,0,0,.18)),
-  linear-gradient(90deg,#4a2c22,#6a4234 30%,#58352a 55%,#6a4234 80%,#4a2c22);
-  clip-path:polygon(0 0,100% 0,calc(100% - 16px) 50%,100% 100%,0 100%,16px 50%);
-  filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-.ribbon span{display:block;font-family:var(--caps);font-size:clamp(27px,8vw,33px);letter-spacing:.2em;color:var(--cream);text-indent:.2em}
 
 /* ---- место: фото ---- */
 .venue-photo{width:100%;max-width:440px;margin:0 0 34px;background:var(--paper);padding:10px;box-shadow:0 26px 40px -20px rgba(0,0,0,.8);transform:rotate(-1.2deg)}
@@ -206,3 +197,43 @@ img{display:block;max-width:100%}
 .wish-text{font-size:clamp(20px,5.3vw,24px);line-height:1.5;color:var(--champ);max-width:27ch}
 .wish-heart{width:30px;height:30px;fill:var(--champ);opacity:.7;margin-top:30px}
 .sec.wishes{padding-bottom:70px}
+
+/* ---- дата ---- */
+.datebox{margin:30px 0 26px;padding:16px 0 18px;border-top:1px solid rgba(74,44,36,.4);border-bottom:1px solid rgba(74,44,36,.4);position:relative}
+.datebox::before,.datebox::after{content:"";position:absolute;left:0;right:0;height:1px;background:rgba(74,44,36,.18)}
+.datebox::before{top:4px}.datebox::after{bottom:4px}
+.dw{display:block;font-family:var(--caps);font-size:15px;letter-spacing:.3em;color:#8a6f5f;margin-bottom:6px}
+.drow{display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,26px);color:var(--brown)}
+.dd{font-family:var(--script);font-size:clamp(76px,23vw,104px);line-height:.9;padding:0 clamp(14px,5vw,26px);border-left:1px solid rgba(74,44,36,.35);border-right:1px solid rgba(74,44,36,.35)}
+.dm,.dy{font-family:var(--caps);font-size:clamp(20px,6vw,26px);letter-spacing:.12em;min-width:4.2em}
+
+/* ---- детали без рамки ---- */
+.candle-img{width:min(40vw,150px);height:auto;margin:0 auto 26px;opacity:.95}
+.details .wish-text{max-width:29ch}
+
+/* ============ РЕЖИМЫ ШРИФТА ============ */
+/* hand — весь текст рукописный */
+html.font-hand{--serif:"Hand","Cormorant",cursive;--caps:"Hand","Forum",cursive}
+@font-face{font-family:"Hand";font-weight:400;font-display:swap;src:url(../fonts/marck-script-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Hand";font-weight:400;font-display:swap;src:url(../fonts/marck-script-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+html.font-hand body{letter-spacing:0}
+html.font-hand .eyebrow,html.font-hand .count small{text-transform:none;letter-spacing:.06em}
+html.font-hand .card p,html.font-hand .wish-text,html.font-hand .venue-lead,html.font-hand .rsvp-lead,html.font-hand .form label,html.font-hand .form legend{line-height:1.5}
+html.font-hand .dm,html.font-hand .dy{letter-spacing:.04em}
+html.font-hand .tl time,html.font-hand .count b,html.font-hand .dd{font-family:var(--script)}
+html.font-hand .tl time{font-size:clamp(34px,10vw,44px)}
+html.font-hand .count b{font-size:clamp(40px,12vw,58px)}
+/* classic — обычный шрифт, без рукописного */
+html.font-classic{--script:"Cormorant",Georgia,serif}
+html.font-classic :is(.script,.names,.intro-hint,.scroll-hint,.dress-sub,.after){font-style:italic}
+html.font-classic .script{font-size:clamp(40px,11.5vw,58px)}
+html.font-classic .names{font-size:clamp(50px,15vw,78px)}
+html.font-classic .intro-hint{font-size:clamp(17px,4.6vw,22px)}
+html.font-classic .scroll-hint{font-size:17px}
+html.font-classic .dress-sub{font-size:19px}
+html.font-classic .card .after{font-size:clamp(26px,7.4vw,32px)}
+html.font-classic .dd{font-style:normal;font-family:var(--caps)}
+html.font-hand .dw{letter-spacing:.06em;font-size:20px}
+html.font-classic .card h3,html.font-classic .frame-in h3,html.font-classic .btn.solid,html.font-classic .dw{text-transform:uppercase}
+html.font-hand .card h3{font-size:clamp(30px,8.6vw,38px);letter-spacing:.02em}
+html.font-hand .frame-in h3{font-size:clamp(32px,9vw,40px);letter-spacing:.02em}
