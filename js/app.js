@@ -73,21 +73,6 @@
   var urlCode = qs.get("c") || (location.hash || "").replace("#", "");
   var guestReady = urlCode ? loadGuest(urlCode).then(applyGuest) : Promise.resolve(false);
 
-  $("codeToggle").addEventListener("click", function (e) {
-    e.stopPropagation();
-    $("codeForm").hidden = !$("codeForm").hidden;
-    if (!$("codeForm").hidden) $("codeInput").focus();
-  });
-  $("codeForm").addEventListener("click", function (e) { e.stopPropagation(); });
-  $("codeForm").addEventListener("submit", function (e) {
-    e.preventDefault(); e.stopPropagation();
-    var btn = e.target.querySelector("button"); btn.textContent = "…";
-    loadGuest($("codeInput").value).then(function (g) {
-      if (applyGuest(g)) { btn.textContent = "✓"; openEnvelope(); }
-      else { btn.textContent = "ок"; $("codeInput").value = ""; $("codeInput").placeholder = "код не найден"; }
-    });
-  });
-
   /* ---------- конверт ---------- */
   var intro = $("intro"), opened = false;
   function openEnvelope() {
@@ -125,15 +110,19 @@
     var name = (fd.get("name") || "").trim(), attend = fd.get("attend");
     if (!name) { msg.textContent = "Пожалуйста, укажите имя и фамилию."; return; }
     if (!attend) { msg.textContent = "Пожалуйста, выберите, сможете ли вы прийти."; return; }
-    var data = { name: name, attend: attend, code: guest ? norm(urlCode || $("codeInput").value) : "" };
+    var data = { name: name, attend: attend };
     var text = "Анкета гостя\nИмя: " + data.name + "\nПрисутствие: " + data.attend;
     var R = C.rsvp || {};
     function done() { msg.className = "form-msg ok"; msg.textContent = attend === "К сожалению, нет" ? "Спасибо, что сообщили. Нам будет вас не хватать!" : "Спасибо! Ждём вас на нашем празднике!"; form.querySelector("button").disabled = true; }
     if (R.endpoint) {
       msg.textContent = "Отправляем…";
-      fetch(R.endpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
-        .then(function (r) { if (!r.ok) throw 0; done(); })
-        .catch(function () { msg.textContent = "Не удалось отправить. Попробуйте ещё раз чуть позже."; });
+      var isGoogle = /script\.google\.com/.test(R.endpoint);
+      var opts = isGoogle
+        ? { method: "POST", mode: "no-cors", body: JSON.stringify(data) }   // Google Apps Script: простой POST без предзапроса
+        : { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) };
+      fetch(R.endpoint, opts)
+        .then(function (r) { if (!isGoogle && !r.ok) throw 0; done(); })
+        .catch(function () { msg.textContent = "Не удалось отправить. Проверьте интернет и попробуйте ещё раз."; });
     } else if (R.whatsapp) {
       window.open("https://wa.me/" + R.whatsapp + "?text=" + encodeURIComponent(text), "_blank"); done();
     } else if (R.telegram) {

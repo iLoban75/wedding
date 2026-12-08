@@ -122,8 +122,7 @@ img{display:block;max-width:100%}
 .timing{padding:20px 18px 40px}
 .venue{padding-bottom:30px}
 .frame{width:100%;max-width:400px;background:linear-gradient(170deg,#3d261d,#2c1a13);box-shadow:0 30px 50px -24px rgba(0,0,0,.85),0 0 0 1px rgba(217,198,165,.18);position:relative;padding:0}
-.frame-lace{aspect-ratio:920/151;width:100%;background:url(../assets/lace-top.png) center/100% 100% no-repeat}
-.frame-lace.bottom{background-image:url(../assets/lace-bottom.png)}
+.frame-lace{aspect-ratio:920/286;width:100%;background:url(../assets/lace-top.png) top/100% 51% no-repeat,url(../assets/lace-bottom.png) bottom/100% 51% no-repeat}
 .frame-in{padding:18px 26px}
 .frame-in h3{font-family:var(--caps);font-weight:400;font-size:clamp(26px,7.4vw,32px);letter-spacing:.06em;color:var(--cream);margin-bottom:26px}
 .tl{list-style:none;position:relative}
