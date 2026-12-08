@@ -1,3 +1,4 @@
+
 /* ===== Шрифты (локально, без внешних запросов) ===== */
 @font-face{font-family:"Cormorant";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/cormorant-garamond-cyrillic-400-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Cormorant";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -183,10 +184,29 @@ img{display:block;max-width:100%}
 .card .after{font-family:var(--script);font-size:clamp(34px,9.6vw,42px);line-height:1.1;color:var(--brown)}
 
 /* ---- место: фото ---- */
-.venue-photo{width:100%;max-width:440px;margin:0 0 34px;background:var(--paper);padding:10px;box-shadow:0 26px 40px -20px rgba(0,0,0,.8);transform:rotate(-1.2deg)}
-.venue-photo.reveal{transform:translateY(26px) rotate(-1.2deg)}
-.venue-photo.reveal.in{transform:rotate(-1.2deg)}
-.venue-photo img{width:100%;height:auto;border-radius:1px}
+.venue-photo{
+  width:100%;
+  max-width:100%;
+  margin:0 0 34px;
+  background:var(--paper);
+  padding:10px;
+  box-shadow:0 26px 40px -20px rgba(0,0,0,.8);
+  transform:none;
+  border-radius:2px;
+}
+.venue-photo.reveal{
+  transform:translateY(26px);
+}
+.venue-photo.reveal.in{
+  transform:none;
+}
+.venue-photo img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  border-radius:1px;
+}
 .venue{padding-top:clamp(56px,12vw,84px)}
 
 /* ---- дресс-код / детали / пожелания ---- */
