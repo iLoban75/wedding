@@ -77,6 +77,7 @@
   var intro = $("intro"), opened = false;
   function openEnvelope() {
     if (opened) return; opened = true;
+    if (window.WSound) WSound.open();
     guestReady.then(function () {
       intro.classList.add("open");
       setTimeout(function () {

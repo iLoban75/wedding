@@ -14,6 +14,8 @@ window.WEDDING = {
     { time: "16:00", title: "Банкет",    icon: "i-plate" },
     { time: "22:00", title: "Финал<br>вечера",           icon: "i-cake" }
   ],
+  // Звук: музыка по умолчанию играет встроенная мелодия. Свой трек: положить mp3 в assets/ и указать music: "assets/music.mp3"
+  sound: { volume: 0.35, music: "" },
   // Куда уходит анкета. Приоритет: endpoint → whatsapp → telegram
   rsvp: {
     endpoint: "",          // адрес веб-приложения Google Apps Script (см. apps-script.gs) или Formspree. Пусто = демо-режим
