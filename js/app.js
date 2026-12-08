@@ -8,14 +8,10 @@
   /* ---------- данные из config.js ---------- */
   $("nameA").textContent = C.names[0];
   $("nameB").textContent = C.names[1];
-  document.querySelector(".env-card span").textContent = C.names[0] + " & " + C.names[1];
   document.title = "Свадьба: " + C.names[0] + " и " + C.names[1];
   $("venueName").textContent = C.venueName;
   $("venueAddr").textContent = C.venueAddress;
   $("mapLink").href = C.mapUrl;
-  if (C.venuePhoto) {
-    $("venueArt").innerHTML = '<img src="' + C.venuePhoto + '" alt="' + C.venueName + '">';
-  }
   $("timeline").innerHTML = C.program.map(function (p) {
     return '<li><div class="what"><svg><use href="#' + p.icon + '"/></svg><span>' + p.title + '</span></div><time>' + p.time + '</time></li>';
   }).join("");
@@ -26,6 +22,7 @@
     var months = ["ЯНВАРЬ","ФЕВРАЛЬ","МАРТ","АПРЕЛЬ","МАЙ","ИЮНЬ","ИЮЛЬ","АВГУСТ","СЕНТЯБРЬ","ОКТЯБРЬ","НОЯБРЬ","ДЕКАБРЬ"];
     var gen = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
     var wdFull = ["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"];
+    $("ribbonDate").textContent = pad(day) + "." + pad(m + 1) + "." + y;
     $("calMonth").textContent = months[m] + " " + y;
     var first = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate();
     var h = ["ПН","ВТ","СР","ЧТ","ПТ","СБ","ВС"].map(function (w) { return '<span class="wd">' + w + '</span>'; }).join("");
@@ -76,7 +73,7 @@
   function applyGuest(g) {
     if (!g) return false;
     guest = g;
-    if (g.greeting) $("greeting").textContent = g.greeting;
+    if (g.greeting) $("greeting").textContent = g.greeting.toUpperCase();
     if (g.name) $("fName").value = g.name;
     return true;
   }
@@ -137,8 +134,8 @@
     var name = (fd.get("name") || "").trim(), attend = fd.get("attend");
     if (!name) { msg.textContent = "Пожалуйста, укажите имя и фамилию."; return; }
     if (!attend) { msg.textContent = "Пожалуйста, выберите, сможете ли вы прийти."; return; }
-    var data = { name: name, pair: (fd.get("pair") || "").trim(), attend: attend, drinks: fd.getAll("drink").join(", "), code: guest ? norm(urlCode || $("codeInput").value) : "" };
-    var text = "Анкета гостя\nИмя: " + data.name + (data.pair ? "\nПара: " + data.pair : "") + "\nПрисутствие: " + data.attend + (data.drinks ? "\nНапитки: " + data.drinks : "");
+    var data = { name: name, attend: attend, code: guest ? norm(urlCode || $("codeInput").value) : "" };
+    var text = "Анкета гостя\nИмя: " + data.name + "\nПрисутствие: " + data.attend;
     var R = C.rsvp || {};
     function done() { msg.className = "form-msg ok"; msg.textContent = attend === "К сожалению, нет" ? "Спасибо, что сообщили. Нам будет вас не хватать!" : "Спасибо! Ждём вас на нашем празднике!"; form.querySelector("button").disabled = true; }
     if (R.endpoint) {
