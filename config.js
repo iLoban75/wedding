@@ -18,7 +18,7 @@ window.WEDDING = {
   sound: { volume: 0.35, music: "" },
   // Куда уходит анкета. Приоритет: endpoint → whatsapp → telegram
   rsvp: {
-    endpoint: "",          // адрес веб-приложения Google Apps Script (см. apps-script.gs) или Formspree. Пусто = демо-режим
+    endpoint: "https://script.google.com/macros/s/AKfycby3SRPgrFMyBCJehQQpVSkSV73uwL43w1sA4NeSLqPGkdmKYpgaaLH57ulM5Q3TTO0h/exec",
     whatsapp: "",          // номер в формате 79991234567
     telegram: ""           // логин без @, напр. "anna_k"
   }
